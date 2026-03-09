@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Register — NexaBank{% endblock %}
+{% block content %}
+<style>
+    .auth-page {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .auth-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 900px;
+        width: 100%;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(201,168,76,0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+    }
+
+    .auth-left {
+        background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+        border-right: 1px solid rgba(201,168,76,0.2);
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .auth-left-icon { font-size: 48px; margin-bottom: 24px; }
+
+    .auth-left h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        margin-bottom: 16px;
+        color: var(--white);
+    }
+
+    .auth-left p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.5);
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    .auth-perks { display: flex; flex-direction: column; gap: 12px; }
+
+    .perk {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: rgba(255,255,255,0.7);
+    }
+
+    .perk-dot {
+        width: 6px; height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .auth-right { padding: 50px 40px; }
+
+    .auth-right h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .auth-right p {
+        font-size: 14px;
+        color: rgba(255,255,255,0.5);
+        margin-bottom: 32px;
+    }
+
+    .auth-link {
+        display: inline;
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+        .auth-container { grid-template-columns: 1fr; }
+        .auth-left { display: none; }
+    }
+</style>
+
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-left-icon">🏦</div>
+            <h2>Join NexaBank Today</h2>
+            <p>Create your account and access AI-powered loan evaluations in minutes.</p>
+            <div class="auth-perks">
+                <div class="perk"><div class="perk-dot"></div> Instant ML loan predictions</div>
+                <div class="perk"><div class="perk-dot"></div> Visual analytics dashboard</div>
+                <div class="perk"><div class="perk-dot"></div> Multiple loan categories</div>
+                <div class="perk"><div class="perk-dot"></div> Secure application tracking</div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <h3>Create Account</h3>
+            <p>Already have one? <a href="/login" class="auth-link">Sign in here</a></p>
+            <form action="/register" method="post">
+                <div class="form-group">
+                    <label class="form-label">Full Name / Username</label>
+                    <input class="form-input" type="text" name="username" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input class="form-input" type="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" type="password" name="password" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit" class="btn-gold" style="width:100%; justify-content:center; margin-top:8px;">
+                    🚀 Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

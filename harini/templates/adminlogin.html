@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — NexaBank{% endblock %}
+{% block content %}
+<style>
+    .auth-page {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .admin-box {
+        max-width: 420px;
+        width: 100%;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(239,68,68,0.25);
+        border-radius: 24px;
+        padding: 50px 40px;
+        backdrop-filter: blur(20px);
+        position: relative;
+    }
+
+    .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.3);
+        border-radius: 20px;
+        font-size: 12px;
+        color: #FCA5A5;
+        font-weight: 600;
+        margin-bottom: 20px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .admin-logo { margin-bottom: 28px; }
+
+    .admin-logo h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        color: var(--white);
+        margin-bottom: 6px;
+    }
+
+    .admin-logo p { font-size: 14px; color: rgba(255,255,255,0.4); }
+</style>
+
+<div class="auth-page">
+    <div class="admin-box">
+        <div class="admin-badge">🔐 Restricted Access</div>
+        <div class="admin-logo">
+            <h2>Admin Portal</h2>
+            <p>NexaBank Loan Management System</p>
+        </div>
+
+        <form action="/admin_login" method="post">
+            <div class="form-group">
+                <label class="form-label">Admin Username</label>
+                <input class="form-input" type="text" name="username" placeholder="admin" required
+                    style="border-color: rgba(239,68,68,0.2);">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Admin Password</label>
+                <input class="form-input" type="password" name="password" placeholder="••••••••" required
+                    style="border-color: rgba(239,68,68,0.2);">
+            </div>
+            <button type="submit" class="btn-gold" style="width:100%; justify-content:center; background: linear-gradient(135deg, #EF4444, #B91C1C); color: white; margin-top:8px;">
+                🔐 Admin Sign In
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:24px; font-size:13px; color:rgba(255,255,255,0.3);">
+            Default: admin / admin123
+        </p>
+    </div>
+</div>
+{% endblock %}

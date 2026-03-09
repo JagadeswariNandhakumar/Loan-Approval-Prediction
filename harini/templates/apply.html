@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}Apply for Loan — NexaBank{% endblock %}
+{% block nav_links %}
+<a href="/user_dashboard" class="nav-link">📊 Dashboard</a>
+<a href="/apply" class="nav-link" style="color:var(--gold);">Apply</a>
+<a href="/logout" class="nav-btn">Logout</a>
+{% endblock %}
+{% block content %}
+<style>
+.apply-page { max-width: 820px; margin: 0 auto; padding: 50px 24px; }
+.page-header { margin-bottom: 36px; }
+.page-header h1 { font-family:'Playfair Display',serif; font-size:36px; margin-bottom:6px; }
+.page-header p { color:rgba(255,255,255,0.45); font-size:15px; }
+.section-title {
+    font-family:'Playfair Display',serif; font-size:16px; color:var(--gold);
+    margin-bottom:18px; padding-bottom:10px;
+    border-bottom:1px solid rgba(201,168,76,0.2);
+    display:flex; align-items:center; gap:8px;
+}
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:28px; }
+.form-full { grid-column:1/-1; }
+
+/* Purpose cards */
+.purpose-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+.purpose-card input[type="radio"] { position:absolute; opacity:0; width:0; }
+.purpose-card { position:relative; }
+.purpose-label {
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:20px 12px;
+    background:rgba(255,255,255,0.04);
+    border:2px solid rgba(255,255,255,0.07);
+    border-radius:14px; cursor:pointer; transition:all 0.2s; text-align:center;
+}
+.purpose-label:hover { border-color:rgba(201,168,76,0.4); background:rgba(201,168,76,0.05); }
+.purpose-card input:checked + .purpose-label {
+    border-color:var(--gold); background:rgba(201,168,76,0.1);
+    box-shadow:0 0 0 3px rgba(201,168,76,0.15);
+}
+.purpose-icon { font-size:26px; }
+.purpose-name { font-size:12px; font-weight:600; color:rgba(255,255,255,0.8); }
+
+/* Toggle buttons for binary fields */
+.toggle-group { display:flex; gap:8px; }
+.toggle-btn { flex:1; }
+.toggle-btn input[type="radio"] { display:none; }
+.toggle-label {
+    display:block; text-align:center; padding:11px;
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+    border-radius:8px; cursor:pointer; font-size:14px; font-weight:500;
+    color:rgba(255,255,255,0.6); transition:all 0.2s;
+}
+.toggle-label:hover { border-color:rgba(201,168,76,0.4); color:var(--gold); }
+.toggle-btn input:checked + .toggle-label {
+    background:rgba(201,168,76,0.15); border-color:var(--gold); color:var(--gold);
+}
+
+.credit-info {
+    background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2);
+    border-radius:10px; padding:14px 18px; font-size:13px;
+    color:rgba(255,255,255,0.6); margin-top:6px; line-height:1.6;
+}
+
+@media(max-width:600px){
+    .form-grid{grid-template-columns:1fr;}
+    .purpose-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+
+<div class="apply-page">
+    <div class="page-header">
+        <h1>Apply for a Loan</h1>
+        <p>Fill in your details below — our AI model will instantly evaluate your application</p>
+    </div>
+
+    <div class="glass-card">
+        <form action="/apply" method="post">
+
+            <!-- LOAN PURPOSE -->
+            <div class="section-title">📌 Loan Purpose</div>
+            <div class="purpose-grid">
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="agri" value="Agriculture" required>
+                    <label class="purpose-label" for="agri"><div class="purpose-icon">🌾</div><div class="purpose-name">Agriculture</div></label>
+                </div>
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="edu" value="Education">
+                    <label class="purpose-label" for="edu"><div class="purpose-icon">🎓</div><div class="purpose-name">Education</div></label>
+                </div>
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="home" value="Home">
+                    <label class="purpose-label" for="home"><div class="purpose-icon">🏠</div><div class="purpose-name">Home Loan</div></label>
+                </div>
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="personal" value="Personal">
+                    <label class="purpose-label" for="personal"><div class="purpose-icon">💼</div><div class="purpose-name">Personal</div></label>
+                </div>
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="business" value="Business">
+                    <label class="purpose-label" for="business"><div class="purpose-icon">🏢</div><div class="purpose-name">Business</div></label>
+                </div>
+                <div class="purpose-card">
+                    <input type="radio" name="loan_purpose" id="vehicle" value="Vehicle">
+                    <label class="purpose-label" for="vehicle"><div class="purpose-icon">🚗</div><div class="purpose-name">Vehicle</div></label>
+                </div>
+            </div>
+
+            <!-- PERSONAL INFO -->
+            <div class="section-title">👤 Personal Details</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn">
+                            <input type="radio" name="gender" id="male" value="Male" checked>
+                            <label class="toggle-label" for="male">♂ Male</label>
+                        </div>
+                        <div class="toggle-btn">
+                            <input type="radio" name="gender" id="female" value="Female">
+                            <label class="toggle-label" for="female">♀ Female</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Marital Status</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn">
+                            <input type="radio" name="married" id="yes" value="Yes">
+                            <label class="toggle-label" for="yes">💍 Married</label>
+                        </div>
+                        <div class="toggle-btn">
+                            <input type="radio" name="married" id="no" value="No" checked>
+                            <label class="toggle-label" for="no">🧑 Single</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Dependents</label>
+                    <select class="form-input" name="dependents">
+                        <option value="0">0 — None</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3+">3+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Education</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn">
+                            <input type="radio" name="education" id="grad" value="Graduate" checked>
+                            <label class="toggle-label" for="grad">🎓 Graduate</label>
+                        </div>
+                        <div class="toggle-btn">
+                            <input type="radio" name="education" id="notgrad" value="Not Graduate">
+                            <label class="toggle-label" for="notgrad">📚 Not Grad</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Self Employed</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn">
+                            <input type="radio" name="self_employed" id="se_yes" value="Yes">
+                            <label class="toggle-label" for="se_yes">✅ Yes</label>
+                        </div>
+                        <div class="toggle-btn">
+                            <input type="radio" name="self_employed" id="se_no" value="No" checked>
+                            <label class="toggle-label" for="se_no">❌ No</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Property Area</label>
+                    <select class="form-input" name="property_area">
+                        <option value="Urban">🏙️ Urban</option>
+                        <option value="Semiurban">🏘️ Semiurban</option>
+                        <option value="Rural">🌳 Rural</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- FINANCIAL INFO -->
+            <div class="section-title">💰 Financial Information</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Applicant Income (₹/month)</label>
+                    <input class="form-input" type="number" name="applicant_income" placeholder="e.g. 50000" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Co-Applicant Income (₹/month)</label>
+                    <input class="form-input" type="number" name="coapplicant_income" placeholder="e.g. 0" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Loan Amount (₹ in thousands)</label>
+                    <input class="form-input" type="number" name="loan_amount" placeholder="e.g. 150 (for ₹1.5L)" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Loan Term (Months)</label>
+                    <select class="form-input" name="loan_term">
+                        <option value="12">12 months (1 yr)</option>
+                        <option value="36">36 months (3 yr)</option>
+                        <option value="60">60 months (5 yr)</option>
+                        <option value="84">84 months (7 yr)</option>
+                        <option value="120">120 months (10 yr)</option>
+                        <option value="180">180 months (15 yr)</option>
+                        <option value="240">240 months (20 yr)</option>
+                        <option value="300">300 months (25 yr)</option>
+                        <option value="360" selected>360 months (30 yr)</option>
+                        <option value="480">480 months (40 yr)</option>
+                    </select>
+                </div>
+                <div class="form-group form-full">
+                    <label class="form-label">Credit History</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn">
+                            <input type="radio" name="credit_history" id="ch1" value="1" checked>
+                            <label class="toggle-label" for="ch1">✅ Good Credit History (Meets guidelines)</label>
+                        </div>
+                        <div class="toggle-btn">
+                            <input type="radio" name="credit_history" id="ch0" value="0">
+                            <label class="toggle-label" for="ch0">❌ Poor / No Credit History</label>
+                        </div>
+                    </div>
+                    <div class="credit-info">
+                        💡 <strong>Credit History</strong> is the most important factor in loan approval. Good credit history = all past loans repaid on time.
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gold" style="width:100%;justify-content:center;padding:16px;font-size:16px;margin-top:8px;">
+                🤖 Submit for AI Evaluation
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}NexaBank — Smart Loan Portal{% endblock %}
+{% block content %}
+<style>
+    .hero {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px;
+        position: relative;
+    }
+
+    .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 18px;
+        background: rgba(201,168,76,0.1);
+        border: 1px solid rgba(201,168,76,0.3);
+        border-radius: 20px;
+        font-size: 13px;
+        color: var(--gold);
+        font-weight: 500;
+        margin-bottom: 32px;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-tag::before { content: '●'; font-size: 8px; color: var(--gold); }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(42px, 7vw, 82px);
+        line-height: 1.1;
+        margin-bottom: 24px;
+        max-width: 800px;
+    }
+
+    .hero-title .accent { 
+        color: transparent;
+        -webkit-text-stroke: 1px var(--gold);
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: rgba(255,255,255,0.6);
+        max-width: 520px;
+        line-height: 1.7;
+        margin-bottom: 48px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 80px;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        max-width: 960px;
+        width: 100%;
+    }
+
+    .feature-card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(201,168,76,0.15);
+        border-radius: 16px;
+        padding: 28px;
+        text-align: left;
+        transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+        background: rgba(201,168,76,0.06);
+        border-color: rgba(201,168,76,0.35);
+        transform: translateY(-4px);
+    }
+
+    .feature-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+    }
+
+    .feature-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: var(--white);
+    }
+
+    .feature-desc {
+        font-size: 14px;
+        color: rgba(255,255,255,0.5);
+        line-height: 1.6;
+    }
+
+    .divider-line {
+        width: 80px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        margin: 60px auto;
+    }
+
+    .loan-types {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 80px;
+    }
+
+    .loan-type-pill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.8);
+        transition: all 0.2s;
+        cursor: default;
+    }
+
+    .loan-type-pill:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(201,168,76,0.08);
+    }
+</style>
+
+<section class="hero">
+    <div class="hero-tag">AI-Powered Loan Evaluation System</div>
+    <h1 class="hero-title">
+        Smart Loans for<br>
+        <span class="accent">Smarter</span> Futures
+    </h1>
+    <p class="hero-subtitle">
+        Apply for loans with instant ML-powered decisions. Agriculture, Education, Personal — we've got you covered with transparent, fair assessments.
+    </p>
+    <div class="hero-buttons">
+        <a href="/register" class="btn-gold">🚀 Get Started Free</a>
+        <a href="/login" class="btn-outline">Sign In</a>
+    </div>
+
+    <div class="loan-types">
+        <div class="loan-type-pill">🌾 Agriculture Loan</div>
+        <div class="loan-type-pill">🎓 Education Loan</div>
+        <div class="loan-type-pill">🏠 Home Loan</div>
+        <div class="loan-type-pill">💼 Personal Loan</div>
+        <div class="loan-type-pill">🏢 Business Loan</div>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-title">AI-Powered Decision</div>
+            <div class="feature-desc">Our ML model analyzes your profile in seconds to give instant loan predictions.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <div class="feature-title">Visual Dashboard</div>
+            <div class="feature-desc">Track your applications with beautiful charts showing income, CIBIL, and approval trends.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-title">Secure & Private</div>
+            <div class="feature-desc">Bank-grade security ensures your financial data stays protected at all times.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Instant Results</div>
+            <div class="feature-desc">Get your ML prediction instantly. No waiting days for a preliminary assessment.</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

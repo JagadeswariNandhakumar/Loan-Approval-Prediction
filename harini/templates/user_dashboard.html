@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard — NexaBank{% endblock %}
+{% block nav_links %}
+<a href="/user_dashboard" class="nav-link" style="color:var(--gold);">📊 Dashboard</a>
+<a href="/apply" class="nav-link">Apply Loan</a>
+<a href="/logout" class="nav-btn">Logout</a>
+{% endblock %}
+{% block content %}
+<style>
+.dashboard { max-width:1200px; margin:0 auto; padding:50px 24px; }
+.dash-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:16px; }
+.dash-header h1 { font-family:'Playfair Display',serif; font-size:32px; }
+.dash-header h1 span { color:var(--gold); }
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+.charts-row { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:28px; }
+.chart-card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,168,76,0.15); border-radius:18px; padding:26px; }
+.chart-card h3 { font-family:'Playfair Display',serif; font-size:17px; margin-bottom:18px; }
+.chart-wrap { position:relative; height:230px; }
+.table-card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,168,76,0.15); border-radius:18px; overflow:hidden; }
+.table-header { padding:22px 26px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; }
+.table-header h3 { font-family:'Playfair Display',serif; font-size:20px; }
+table { width:100%; border-collapse:collapse; }
+th { padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.35); background:rgba(0,0,0,0.2); font-weight:600; }
+td { padding:14px 16px; font-size:13px; color:rgba(255,255,255,0.8); border-bottom:1px solid rgba(255,255,255,0.04); }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(255,255,255,0.02); }
+.empty-state { text-align:center; padding:70px 24px; }
+.empty-state .e-icon { font-size:52px; margin-bottom:16px; }
+.empty-state p { color:rgba(255,255,255,0.4); margin-bottom:24px; }
+@media(max-width:900px){ .stats-row{grid-template-columns:repeat(2,1fr);} .charts-row{grid-template-columns:1fr;} }
+</style>
+
+<div class="dashboard">
+    <div class="dash-header">
+        <div>
+            <h1>Welcome, <span>{{ username }}</span></h1>
+            <p style="color:rgba(255,255,255,0.4);margin-top:4px;">Your loan portfolio overview</p>
+        </div>
+        <a href="/apply" class="btn-gold">+ Apply for Loan</a>
+    </div>
+
+    {% set total    = applications|length %}
+    {% set approved = applications|selectattr('status','equalto','Approved')|list|length %}
+    {% set rejected = applications|selectattr('status','equalto','Rejected')|list|length %}
+    {% set pending  = applications|selectattr('status','equalto','Pending')|list|length %}
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">Total Applied</div>
+        </div>
+        <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
+            <div class="stat-number" style="color:#6EE7B7;">{{ approved }}</div>
+            <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-card" style="border-color:rgba(239,68,68,0.3);">
+            <div class="stat-number" style="color:#FCA5A5;">{{ rejected }}</div>
+            <div class="stat-label">Rejected</div>
+        </div>
+        <div class="stat-card" style="border-color:rgba(245,158,11,0.3);">
+            <div class="stat-number" style="color:#FCD34D;">{{ pending }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+    </div>
+
+    {% if applications %}
+    <div class="charts-row">
+        <div class="chart-card">
+            <h3>📈 Income vs Loan Amount</h3>
+            <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>📊 Application Status</h3>
+            <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>💳 Credit History Distribution</h3>
+            <div class="chart-wrap"><canvas id="creditChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🏷️ Loan Purpose Breakdown</h3>
+            <div class="chart-wrap"><canvas id="purposeChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-header">
+            <h3>📋 All Applications</h3>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);">{{ total }} total</span>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Purpose</th>
+                        <th>Gender</th>
+                        <th>Education</th>
+                        <th>Income ₹</th>
+                        <th>Loan ₹(K)</th>
+                        <th>Term</th>
+                        <th>Credit</th>
+                        <th>ML Result</th>
+                        <th>Bank Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td style="color:rgba(255,255,255,0.35);">#{{ app['id'] }}</td>
+                    <td>
+                        {% set p = app['loan_purpose'] %}
+                        {{ '🌾' if p=='Agriculture' else '🎓' if p=='Education' else '🏠' if p=='Home' else '🏢' if p=='Business' else '🚗' if p=='Vehicle' else '💼' }}
+                        {{ p }}
+                    </td>
+                    <td>{{ app['gender'] }}</td>
+                    <td>{{ app['education'] }}</td>
+                    <td>₹{{ "{:,}".format(app['applicant_income']) }}</td>
+                    <td>₹{{ app['loan_amount'] }}K</td>
+                    <td>{{ app['loan_term'] }}m</td>
+                    <td>
+                        {% if app['credit_history'] == 1 %}
+                        <span style="color:#6EE7B7;font-weight:600;">✓ Good</span>
+                        {% else %}
+                        <span style="color:#FCA5A5;font-weight:600;">✗ Poor</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if app['ml_prediction'] == 'Approved' %}
+                        <span class="badge badge-approved">✓ {{ app['ml_prediction'] }}</span>
+                        {% elif app['ml_prediction'] == 'Rejected' %}
+                        <span class="badge badge-rejected">✗ {{ app['ml_prediction'] }}</span>
+                        {% else %}
+                        <span class="badge badge-pending">⏳ {{ app['ml_prediction'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if app['status'] == 'Approved' %}
+                        <span class="badge badge-approved">✓ Approved</span>
+                        {% elif app['status'] == 'Rejected' %}
+                        <span class="badge badge-rejected">✗ Rejected</span>
+                        {% else %}
+                        <span class="badge badge-pending">⏳ Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+    const apps = {{ applications | tojson }};
+    const labels = apps.map(a => '#'+a.id);
+    const cOpts = {
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ labels:{ color:'rgba(255,255,255,0.6)', font:{ size:11, family:'DM Sans' } } } },
+        scales:{
+            x:{ ticks:{ color:'rgba(255,255,255,0.4)', font:{size:10} }, grid:{ color:'rgba(255,255,255,0.05)' } },
+            y:{ ticks:{ color:'rgba(255,255,255,0.4)', font:{size:10} }, grid:{ color:'rgba(255,255,255,0.05)' } }
+        }
+    };
+
+    // Line: Income vs Loan
+    new Chart(document.getElementById('lineChart'),{
+        type:'line',
+        data:{
+            labels,
+            datasets:[
+                { label:'Income ₹', data:apps.map(a=>a.applicant_income), borderColor:'rgba(201,168,76,1)', backgroundColor:'rgba(201,168,76,0.12)', fill:true, tension:0.4, pointRadius:5, pointBackgroundColor:'rgba(201,168,76,1)' },
+                { label:'Loan Amt ₹K', data:apps.map(a=>a.loan_amount), borderColor:'rgba(99,179,237,1)', backgroundColor:'rgba(99,179,237,0.1)', fill:true, tension:0.4, pointRadius:5, pointBackgroundColor:'rgba(99,179,237,1)' }
+            ]
+        }, options:cOpts
+    });
+
+    // Bar: Status
+    new Chart(document.getElementById('barChart'),{
+        type:'bar',
+        data:{
+            labels:['Approved','Rejected','Pending'],
+            datasets:[{ data:[{{ approved }},{{ rejected }},{{ pending }}],
+                backgroundColor:['rgba(16,185,129,0.6)','rgba(239,68,68,0.6)','rgba(245,158,11,0.6)'],
+                borderColor:['rgba(16,185,129,1)','rgba(239,68,68,1)','rgba(245,158,11,1)'],
+                borderWidth:2, borderRadius:8 }]
+        },
+        options:{...cOpts, plugins:{legend:{display:false}}}
+    });
+
+    // Doughnut: Credit history
+    const goodCredit = apps.filter(a=>a.credit_history===1).length;
+    const poorCredit = apps.length - goodCredit;
+    new Chart(document.getElementById('creditChart'),{
+        type:'doughnut',
+        data:{
+            labels:['Good Credit','Poor/No Credit'],
+            datasets:[{ data:[goodCredit,poorCredit],
+                backgroundColor:['rgba(16,185,129,0.7)','rgba(239,68,68,0.7)'], borderWidth:0 }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:'rgba(255,255,255,0.6)', font:{size:12} } } } }
+    });
+
+    // Doughnut: Purpose
+    const pc={};
+    apps.forEach(a=>{ pc[a.loan_purpose]=(pc[a.loan_purpose]||0)+1; });
+    new Chart(document.getElementById('purposeChart'),{
+        type:'doughnut',
+        data:{
+            labels:Object.keys(pc),
+            datasets:[{ data:Object.values(pc),
+                backgroundColor:['rgba(201,168,76,0.7)','rgba(16,185,129,0.7)','rgba(99,179,237,0.7)','rgba(239,68,68,0.7)','rgba(167,139,250,0.7)','rgba(245,158,11,0.7)'],
+                borderWidth:0 }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ color:'rgba(255,255,255,0.6)', font:{size:12} } } } }
+    });
+    </script>
+
+    {% else %}
+    <div class="glass-card">
+        <div class="empty-state">
+            <div class="e-icon">📋</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">No Applications Yet</h3>
+            <p>Start your first loan application today!</p>
+            <a href="/apply" class="btn-gold">+ Apply for Loan</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
